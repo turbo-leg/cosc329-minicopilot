@@ -172,6 +172,13 @@ def tokenize_with_spans(source: str, allow_partial: bool = False) -> list[TokenS
         if not allow_partial:
             raise
 
+    # Python's tokenize synthesizes a trailing NEWLINE at EOF even when the input
+    # has no trailing newline. During live/partial completion, strip that phantom
+    # NEWLINE so mid-line prefixes like "for i in " or "self." stay mid-line.
+    if allow_partial and result and result[-1].token == NEWLINE_TOKEN:
+        if not source.rstrip(" \t").endswith(("\n", "\r")):
+            result.pop()
+
     return result
 
 

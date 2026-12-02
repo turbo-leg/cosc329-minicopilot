@@ -47,3 +47,9 @@
 - **Root cause:** No `pytest.ini` restricting test discovery paths.
 - **Resolution:** Added `pytest.ini` with `testpaths = tests` and `norecursedirs = repos data .venv artifacts`.
 - **Verification:** `pytest -v` collected only the 6 project tests in `tests/test_pipeline.py` and passed 6/6 in 3.55s.
+
+### [2026-12-01] 8. Live editor always predicting `assert` on mid-line prefixes (`tokenizer.py`)
+- **Problem:** When testing the live deployed web editor on mid-line prefixes like `"import "`, `"for i in "`, `"x = "`, and `"self."`, both models kept predicting `assert`.
+- **Root cause:** Python's `tokenize.generate_tokens` synthesizes a trailing `NEWLINE` token at EOF even when the input string does not end with `\n`. This appended a phantom `<NEWLINE>` to every mid-line cursor prefix, causing the n-gram models to back off to `['<NEWLINE>']` (where `assert` is the #1 token in test-heavy repos).
+- **Resolution:** In `tokenize_with_spans(..., allow_partial=True)`, stripped the synthetic trailing `<NEWLINE>` whenever `source.rstrip(" \t")` does not actually end with `\n` or `\r`.
+- **Verification:** Re-testing all 7 live prefixes now yields natural completions (`for i in ` → `range`, `def foo(self):\n    return ` → `self`, `import ` → `BaseModel`, `x = ` → `<NUM>`, `def hello():\n    ` → `return`), and all 6 pytest tests pass.

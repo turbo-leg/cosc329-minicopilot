@@ -1,0 +1,12 @@
+.venv/
+.git/
+repos/
+data/
+docs/
+presentation/
+tests/
+scripts/
+__pycache__/
+.pytest_cache/
+artifacts/ast_model.pkl
+*.log
