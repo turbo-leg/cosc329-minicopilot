@@ -4,6 +4,9 @@
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![Tree-sitter](https://img.shields.io/badge/Tree--sitter-Python%20AST-2E7D32)](https://tree-sitter.github.io/tree-sitter/)
 [![pytest](https://img.shields.io/badge/pytest-6%2F6%20passing-brightgreen?logo=pytest&logoColor=white)](tests/test_pipeline.py)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Railway-1D4ED8?logo=railway&logoColor=white)](https://web-production-cf954d67.up.railway.app)
+
+> **Live Demo:** Try the interactive Tab-to-accept web editor directly in your browser at **[https://web-production-cf954d67.up.railway.app](https://web-production-cf954d67.up.railway.app)** — toggle live between the empirical winner (**Word `n=10`**) and **Best Letter (`n=10`)**.
 
 A solo Python code-completion engine built for **COSC 329** that predicts the next token at every truncated cursor position across 10 open-source Python repositories (`requests`, `flask`, `fastapi`, `click`, `rich`, `httpx`, `pydantic`, `jinja2`, `attrs`, `tqdm`). It systematically benchmarks character-level **Letter n-grams** (`n=1..10`), **Word n-grams** (`n=1..10`) with Laplace add-1 smoothing and Katz-style backoff, and a **Tree-sitter Python AST path reranker** with prefix-aware syntax `ERROR` rejection, served through a lightweight FastAPI + Tab-to-accept web editor.
 
