@@ -5,3 +5,6 @@ repos/
 data/
 artifacts/*.pkl
 .pytest_cache/
+presentation/
+docs/
+*.log

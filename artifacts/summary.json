@@ -1,0 +1,40 @@
+{
+  "winner_type": "word",
+  "winner_label": "Word n=10",
+  "winner_metrics": {
+    "model_name": "word_n10",
+    "total_predictions": 702392,
+    "top1_accuracy": 0.637494,
+    "mean_levenshtein": 2.211651,
+    "n": 10,
+    "eval_seconds": 2.02
+  },
+  "letter_metrics": {
+    "model_name": "letter_n10",
+    "total_predictions": 702392,
+    "top1_accuracy": 0.498665,
+    "mean_levenshtein": 3.019903,
+    "n": 10,
+    "eval_seconds": 2.32
+  },
+  "best_word_metrics": {
+    "model_name": "word_n10",
+    "total_predictions": 702392,
+    "top1_accuracy": 0.637494,
+    "mean_levenshtein": 2.211651,
+    "n": 10,
+    "eval_seconds": 2.02
+  },
+  "ast_metrics": {
+    "model_name": "ast_on_word_n10",
+    "total_predictions": 50170,
+    "top1_accuracy": 0.625135,
+    "mean_levenshtein": 2.29105
+  },
+  "ast_matched_word_baseline": {
+    "model_name": "word_n10_matched",
+    "total_predictions": 50170,
+    "top1_accuracy": 0.638848,
+    "mean_levenshtein": 2.203448
+  }
+}
