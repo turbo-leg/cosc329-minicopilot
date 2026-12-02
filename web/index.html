@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COSC 329 Mini-Copilot</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ghost: #64748b;
+      --pill-bg: #0b1220;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .brand span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .toggle-group {
+      display: inline-flex;
+      background: var(--pill-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 4px;
+    }
+    .toggle-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .toggle-btn.active {
+      background: var(--accent);
+      color: #082f49;
+      font-weight: 600;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      max-width: 960px;
+      width: 100%;
+      margin: 20px auto;
+      padding: 0 20px;
+      gap: 12px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .samples {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .sample-btn {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .sample-btn:hover { border-color: var(--accent); }
+    .editor-shell {
+      position: relative;
+      height: 440px;
+      background: #0b1220;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .editor-layer {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      padding: 16px;
+      font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+      font-size: 15px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      overflow: auto;
+      tab-size: 4;
+    }
+    #mirror {
+      color: transparent;
+      pointer-events: none;
+      z-index: 1;
+    }
+    #mirror .ghost {
+      color: var(--ghost);
+      background: rgba(56, 189, 248, 0.12);
+      border-radius: 3px;
+    }
+    #code {
+      background: transparent;
+      color: var(--text);
+      caret-color: var(--accent);
+      border: none;
+      outline: none;
+      resize: none;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+    }
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .status-bar code {
+      color: var(--accent);
+      font-family: Consolas, monospace;
+    }
+    kbd {
+      background: #0b1220;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-size: 11px;
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Mini-Copilot</h1>
+      <span>COSC 329 Next-Token Completion</span>
+    </div>
+    <div class="toggle-group" role="group" aria-label="Model toggle">
+      <button id="btn-winner" class="toggle-btn active" type="button">Winning Model</button>
+      <button id="btn-letter" class="toggle-btn" type="button">Best Letter Model</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="toolbar">
+      <div>Press <kbd>Tab</kbd> to accept ghost suggestion · <kbd>Esc</kbd> to dismiss</div>
+      <div class="samples">
+        <button class="sample-btn" data-sample="def">def snippet</button>
+        <button class="sample-btn" data-sample="class">class snippet</button>
+        <button class="sample-btn" data-sample="fastapi">FastAPI snippet</button>
+      </div>
+    </div>
+
+    <div class="editor-shell">
+      <pre id="mirror" class="editor-layer" aria-hidden="true"></pre>
+      <textarea id="code" class="editor-layer" spellcheck="false" placeholder="Start typing Python code..."></textarea>
+    </div>
+
+    <div class="status-bar">
+      <div>Model: <code id="st-model">loading...</code></div>
+      <div>Predicted token: <code id="st-token">—</code></div>
+      <div>Latency: <code id="st-latency">—</code></div>
+      <div id="st-metrics">Metrics: loading...</div>
+    </div>
+  </main>
+
+  <script>
+    const codeEl = document.getElementById("code");
+    const mirrorEl = document.getElementById("mirror");
+    const btnWinner = document.getElementById("btn-winner");
+    const btnLetter = document.getElementById("btn-letter");
+    const stModel = document.getElementById("st-model");
+    const stToken = document.getElementById("st-token");
+    const stLatency = document.getElementById("st-latency");
+    const stMetrics = document.getElementById("st-metrics");
+
+    const SAMPLES = {
+      def: "def fetch_items(client, url):\n    response = client.get(url)\n    if response.status_code == 200:\n        return ",
+      class: "class RequestHandler:\n    def __init__(self, app):\n        self.",
+      fastapi: "from fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/items\")\ndef read_items():\n    return "
+    };
+
+    let activeMode = "winner";
+    let currentSuggestion = "";
+    let debounceTimer = null;
+    let reqCounter = 0;
+
+    function escapeHtml(text) {
+      return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function renderMirror() {
+      const val = codeEl.value;
+      const pos = codeEl.selectionStart ?? val.length;
+      const before = val.slice(0, pos);
+      const after = val.slice(pos);
+      const ghostDisplay = currentSuggestion === "\n" ? "↵\n" : currentSuggestion;
+      mirrorEl.innerHTML =
+        escapeHtml(before) +
+        (ghostDisplay ? `<span class="ghost">${escapeHtml(ghostDisplay)}</span>` : "") +
+        escapeHtml(after);
+      mirrorEl.scrollTop = codeEl.scrollTop;
+      mirrorEl.scrollLeft = codeEl.scrollLeft;
+    }
+
+    async function fetchCompletion() {
+      const id = ++reqCounter;
+      const code = codeEl.value;
+      const cursor = codeEl.selectionStart ?? code.length;
+      if (!code.slice(0, cursor).trim()) {
+        currentSuggestion = "";
+        stToken.textContent = "—";
+        renderMirror();
+        return;
+      }
+      try {
+        const res = await fetch("/api/complete", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ code, cursor, model: activeMode })
+        });
+        if (!res.ok || id !== reqCounter) return;
+        const data = await res.json();
+        currentSuggestion = data.suggestion || "";
+        stModel.textContent = data.model_used;
+        stToken.textContent = data.raw_token;
+        stLatency.textContent = `${data.latency_ms} ms`;
+        renderMirror();
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function scheduleCompletion() {
+      renderMirror();
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(fetchCompletion, 100);
+    }
+
+    codeEl.addEventListener("input", scheduleCompletion);
+    codeEl.addEventListener("click", scheduleCompletion);
+    codeEl.addEventListener("scroll", () => {
+      mirrorEl.scrollTop = codeEl.scrollTop;
+      mirrorEl.scrollLeft = codeEl.scrollLeft;
+    });
+
+    codeEl.addEventListener("keydown", (e) => {
+      if (e.key === "Tab" && currentSuggestion) {
+        e.preventDefault();
+        const start = codeEl.selectionStart;
+        const end = codeEl.selectionEnd;
+        const val = codeEl.value;
+        codeEl.value = val.slice(0, start) + currentSuggestion + val.slice(end);
+        const newPos = start + currentSuggestion.length;
+        codeEl.selectionStart = codeEl.selectionEnd = newPos;
+        currentSuggestion = "";
+        scheduleCompletion();
+      } else if (e.key === "Escape") {
+        currentSuggestion = "";
+        renderMirror();
+      }
+    });
+
+    function setMode(mode) {
+      activeMode = mode;
+      btnWinner.classList.toggle("active", mode === "winner");
+      btnLetter.classList.toggle("active", mode === "letter");
+      fetchCompletion();
+    }
+
+    btnWinner.addEventListener("click", () => setMode("winner"));
+    btnLetter.addEventListener("click", () => setMode("letter"));
+
+    document.querySelectorAll(".sample-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        codeEl.value = SAMPLES[btn.dataset.sample];
+        codeEl.focus();
+        codeEl.selectionStart = codeEl.selectionEnd = codeEl.value.length;
+        fetchCompletion();
+      });
+    });
+
+    async function loadInfo() {
+      try {
+        const res = await fetch("/api/info");
+        if (!res.ok) return;
+        const data = await res.json();
+        const s = data.summary || {};
+        if (s.winner_label) {
+          btnWinner.textContent = `Winning (${s.winner_label})`;
+        }
+        if (data.letter_n) {
+          btnLetter.textContent = `Best Letter (n=${data.letter_n})`;
+        }
+        if (s.winner_metrics && s.letter_metrics) {
+          const wAcc = (s.winner_metrics.top1_accuracy * 100).toFixed(2);
+          const lAcc = (s.letter_metrics.top1_accuracy * 100).toFixed(2);
+          stMetrics.textContent =
+            `Winner: ${wAcc}% acc / ${s.winner_metrics.mean_levenshtein.toFixed(2)} edit | ` +
+            `Letter: ${lAcc}% acc / ${s.letter_metrics.mean_levenshtein.toFixed(2)} edit`;
+        } else {
+          stMetrics.textContent = "Ready";
+        }
+      } catch (_) {}
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const initSample = params.get("sample");
+    const initMode = params.get("mode");
+    codeEl.value = SAMPLES[initSample] || SAMPLES.def;
+    codeEl.selectionStart = codeEl.selectionEnd = codeEl.value.length;
+    if (initMode === "letter") {
+      activeMode = "letter";
+      btnWinner.classList.remove("active");
+      btnLetter.classList.add("active");
+    }
+    loadInfo().then(fetchCompletion);
+  </script>
+</body>
+</html>
