@@ -1,0 +1,86 @@
+{
+  "best_n": 10,
+  "best_model_path": "C:\\Users\\tubul\\.gemini\\antigravity\\scratch\\minicopilot\\artifacts\\best_letter_model.pkl",
+  "results": [
+    {
+      "model_name": "letter_n1",
+      "total_predictions": 702392,
+      "top1_accuracy": 0.000357,
+      "mean_levenshtein": 4.062205,
+      "n": 1,
+      "eval_seconds": 0.77
+    },
+    {
+      "model_name": "letter_n2",
+      "total_predictions": 702392,
+      "top1_accuracy": 0.0,
+      "mean_levenshtein": 39.146511,
+      "n": 2,
+      "eval_seconds": 12.8
+    },
+    {
+      "model_name": "letter_n3",
+      "total_predictions": 702392,
+      "top1_accuracy": 0.116092,
+      "mean_levenshtein": 16.343233,
+      "n": 3,
+      "eval_seconds": 5.68
+    },
+    {
+      "model_name": "letter_n4",
+      "total_predictions": 702392,
+      "top1_accuracy": 0.278938,
+      "mean_levenshtein": 4.026985,
+      "n": 4,
+      "eval_seconds": 1.93
+    },
+    {
+      "model_name": "letter_n5",
+      "total_predictions": 702392,
+      "top1_accuracy": 0.323791,
+      "mean_levenshtein": 3.945918,
+      "n": 5,
+      "eval_seconds": 2.03
+    },
+    {
+      "model_name": "letter_n6",
+      "total_predictions": 702392,
+      "top1_accuracy": 0.370468,
+      "mean_levenshtein": 3.56824,
+      "n": 6,
+      "eval_seconds": 2.11
+    },
+    {
+      "model_name": "letter_n7",
+      "total_predictions": 702392,
+      "top1_accuracy": 0.411635,
+      "mean_levenshtein": 3.299225,
+      "n": 7,
+      "eval_seconds": 2.1
+    },
+    {
+      "model_name": "letter_n8",
+      "total_predictions": 702392,
+      "top1_accuracy": 0.440953,
+      "mean_levenshtein": 3.175533,
+      "n": 8,
+      "eval_seconds": 2.16
+    },
+    {
+      "model_name": "letter_n9",
+      "total_predictions": 702392,
+      "top1_accuracy": 0.479302,
+      "mean_levenshtein": 3.092989,
+      "n": 9,
+      "eval_seconds": 2.24
+    },
+    {
+      "model_name": "letter_n10",
+      "total_predictions": 702392,
+      "top1_accuracy": 0.498665,
+      "mean_levenshtein": 3.019903,
+      "n": 10,
+      "eval_seconds": 2.32
+    }
+  ]
+}
