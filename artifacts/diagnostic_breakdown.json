@@ -1,0 +1,111 @@
+{
+  "model": "word_n10",
+  "total_test_positions": 702392,
+  "elapsed_seconds": 4.33,
+  "per_repo": [
+    {
+      "repo": "fastapi",
+      "positions": 177680,
+      "top1_accuracy": 0.707243,
+      "mean_levenshtein": 1.767177
+    },
+    {
+      "repo": "pydantic",
+      "positions": 293768,
+      "top1_accuracy": 0.666934,
+      "mean_levenshtein": 2.235584
+    },
+    {
+      "repo": "rich",
+      "positions": 53069,
+      "top1_accuracy": 0.633421,
+      "mean_levenshtein": 2.128173
+    },
+    {
+      "repo": "click",
+      "positions": 51046,
+      "top1_accuracy": 0.572954,
+      "mean_levenshtein": 2.199408
+    },
+    {
+      "repo": "flask",
+      "positions": 17719,
+      "top1_accuracy": 0.560585,
+      "mean_levenshtein": 2.566511
+    },
+    {
+      "repo": "httpx",
+      "positions": 13891,
+      "top1_accuracy": 0.556187,
+      "mean_levenshtein": 2.616658
+    },
+    {
+      "repo": "jinja2",
+      "positions": 29645,
+      "top1_accuracy": 0.550717,
+      "mean_levenshtein": 2.518671
+    },
+    {
+      "repo": "tqdm",
+      "positions": 7860,
+      "top1_accuracy": 0.458651,
+      "mean_levenshtein": 2.945038
+    },
+    {
+      "repo": "requests",
+      "positions": 18495,
+      "top1_accuracy": 0.447743,
+      "mean_levenshtein": 3.139605
+    },
+    {
+      "repo": "attrs",
+      "positions": 39219,
+      "top1_accuracy": 0.444963,
+      "mean_levenshtein": 3.054514
+    }
+  ],
+  "per_category": [
+    {
+      "category": "String (<STR>)",
+      "positions": 52120,
+      "share": 0.074204,
+      "top1_accuracy": 0.86086,
+      "mean_levenshtein": 0.746546
+    },
+    {
+      "category": "Newline (<NEWLINE>)",
+      "positions": 62301,
+      "share": 0.088698,
+      "top1_accuracy": 0.829008,
+      "mean_levenshtein": 1.538322
+    },
+    {
+      "category": "Number (<NUM>)",
+      "positions": 14152,
+      "share": 0.020148,
+      "top1_accuracy": 0.756642,
+      "mean_levenshtein": 1.015757
+    },
+    {
+      "category": "Punctuation & Ops",
+      "positions": 325189,
+      "share": 0.462974,
+      "top1_accuracy": 0.719185,
+      "mean_levenshtein": 0.839315
+    },
+    {
+      "category": "Python Keywords",
+      "positions": 59807,
+      "share": 0.085148,
+      "top1_accuracy": 0.576739,
+      "mean_levenshtein": 2.122477
+    },
+    {
+      "category": "Identifiers",
+      "positions": 188823,
+      "share": 0.268829,
+      "top1_accuracy": 0.382279,
+      "mean_levenshtein": 5.319516
+    }
+  ]
+}
