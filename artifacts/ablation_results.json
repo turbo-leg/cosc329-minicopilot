@@ -1,0 +1,58 @@
+{
+  "stride": 14,
+  "total_positions": 50170,
+  "eval_seconds": 160.04,
+  "best_ast_variant": "ast_v3a",
+  "variants": [
+    {
+      "variant": "word_n10",
+      "label": "Word n=10 (Baseline)",
+      "top1_accuracy": 0.638848,
+      "mean_levenshtein": 2.203448,
+      "total_predictions": 50170,
+      "ast_hit_rate": 0.0,
+      "error_rejection_events": 0,
+      "symbol_boost_events": 0
+    },
+    {
+      "variant": "ast_v1",
+      "label": "AST v1 (Naive ERROR, d=2..4)",
+      "top1_accuracy": 0.619454,
+      "mean_levenshtein": 2.381921,
+      "total_predictions": 50170,
+      "ast_hit_rate": 0.300837,
+      "error_rejection_events": 14306,
+      "symbol_boost_events": 0
+    },
+    {
+      "variant": "ast_v2",
+      "label": "AST v2 (Prefix Probes, d=1..4)",
+      "top1_accuracy": 0.625135,
+      "mean_levenshtein": 2.29105,
+      "total_predictions": 50170,
+      "ast_hit_rate": 0.95306,
+      "error_rejection_events": 8466,
+      "symbol_boost_events": 0
+    },
+    {
+      "variant": "ast_v3a",
+      "label": "AST v3a (+Local Symbols, No Filter)",
+      "top1_accuracy": 0.643173,
+      "mean_levenshtein": 2.183277,
+      "total_predictions": 50170,
+      "ast_hit_rate": 0.95306,
+      "error_rejection_events": 0,
+      "symbol_boost_events": 4509
+    },
+    {
+      "variant": "ast_v3b",
+      "label": "AST v3b (+Local Symbols +Targeted)",
+      "top1_accuracy": 0.636815,
+      "mean_levenshtein": 2.220092,
+      "total_predictions": 50170,
+      "ast_hit_rate": 0.95306,
+      "error_rejection_events": 2885,
+      "symbol_boost_events": 4509
+    }
+  ]
+}

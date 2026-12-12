@@ -1,13 +1,11 @@
 {
-  "winner_type": "word",
-  "winner_label": "Word n=10",
+  "winner_type": "ast",
+  "winner_label": "AST + Word n=10",
   "winner_metrics": {
-    "model_name": "word_n10",
-    "total_predictions": 702392,
-    "top1_accuracy": 0.637494,
-    "mean_levenshtein": 2.211651,
-    "n": 10,
-    "eval_seconds": 2.02
+    "model_name": "ast_v3a",
+    "total_predictions": 50170,
+    "top1_accuracy": 0.643173,
+    "mean_levenshtein": 2.183277
   },
   "letter_metrics": {
     "model_name": "letter_n10",
@@ -26,10 +24,10 @@
     "eval_seconds": 2.02
   },
   "ast_metrics": {
-    "model_name": "ast_on_word_n10",
+    "model_name": "ast_v3a",
     "total_predictions": 50170,
-    "top1_accuracy": 0.625135,
-    "mean_levenshtein": 2.29105
+    "top1_accuracy": 0.643173,
+    "mean_levenshtein": 2.183277
   },
   "ast_matched_word_baseline": {
     "model_name": "word_n10_matched",

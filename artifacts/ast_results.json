@@ -1,13 +1,17 @@
 {
   "base_word_n": 10,
-  "alpha": 0.15,
+  "variant": "ast_v3a",
+  "alpha": 0.1,
+  "symbol_boost": 0.6,
+  "error_filter_mode": "none",
+  "adaptive_alpha": true,
   "top_k": 10,
   "stride": 14,
-  "eval_seconds": 97.6,
+  "eval_seconds": 160.04,
   "ast_stats": {
     "used_ast_count": 47815,
-    "error_rejection_events": 8466,
-    "all_rejected_fallbacks": 6085
+    "error_rejection_events": 0,
+    "symbol_boost_events": 4509
   },
   "matched_word_baseline": {
     "model_name": "word_n10_matched",
@@ -16,10 +20,10 @@
     "mean_levenshtein": 2.203448
   },
   "ast_result": {
-    "model_name": "ast_on_word_n10",
+    "model_name": "ast_v3a",
     "total_predictions": 50170,
-    "top1_accuracy": 0.625135,
-    "mean_levenshtein": 2.29105
+    "top1_accuracy": 0.643173,
+    "mean_levenshtein": 2.183277
   },
   "model_path": "C:\\Users\\tubul\\.gemini\\antigravity\\scratch\\minicopilot\\artifacts\\ast_model.pkl"
 }
