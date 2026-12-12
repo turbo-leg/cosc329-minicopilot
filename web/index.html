@@ -12,6 +12,8 @@
       --text: #e2e8f0;
       --muted: #94a3b8;
       --accent: #38bdf8;
+      --emerald: #34d399;
+      --amber: #fbbf24;
       --ghost: #64748b;
       --pill-bg: #0b1220;
     }
@@ -49,6 +51,12 @@
       font-size: 12px;
       color: var(--muted);
     }
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
     .toggle-group {
       display: inline-flex;
       background: var(--pill-bg);
@@ -72,11 +80,25 @@
       color: #082f49;
       font-weight: 600;
     }
+    .inspector-toggle {
+      background: var(--pill-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .inspector-toggle.active {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
     main {
       flex: 1;
       display: flex;
       flex-direction: column;
-      max-width: 960px;
+      max-width: 1220px;
       width: 100%;
       margin: 20px auto;
       padding: 0 20px;
@@ -106,9 +128,24 @@
       cursor: pointer;
     }
     .sample-btn:hover { border-color: var(--accent); }
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 14px;
+      align-items: start;
+    }
+    .workspace.inspector-hidden {
+      grid-template-columns: 1fr;
+    }
+    .workspace.inspector-hidden .inspector-panel {
+      display: none;
+    }
+    @media (max-width: 900px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
     .editor-shell {
       position: relative;
-      height: 440px;
+      height: 460px;
       background: #0b1220;
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -134,7 +171,7 @@
     }
     #mirror .ghost {
       color: var(--ghost);
-      background: rgba(56, 189, 248, 0.12);
+      background: rgba(56, 189, 248, 0.14);
       border-radius: 3px;
     }
     #code {
@@ -147,6 +184,140 @@
       width: 100%;
       height: 100%;
       z-index: 2;
+    }
+    .inspector-panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-height: 460px;
+    }
+    .inspector-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .inspector-header h2 {
+      margin: 0;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .kpi-card {
+      background: var(--pill-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .kpi-label {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .kpi-val {
+      font-family: Consolas, monospace;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .kpi-val.positive { color: var(--emerald); }
+    .kpi-val.neutral { color: var(--amber); }
+    .section-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .cand-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .cand-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      background: var(--pill-bg);
+      border: 1px solid #233046;
+      border-radius: 6px;
+      padding: 6px 8px;
+    }
+    .cand-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+    }
+    .cand-tok {
+      font-family: Consolas, monospace;
+      color: var(--text);
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .cand-meta {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-family: Consolas, monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .local-badge {
+      background: rgba(52, 211, 153, 0.16);
+      color: var(--emerald);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      border-radius: 4px;
+      padding: 0 4px;
+      font-size: 10px;
+      font-weight: 600;
+    }
+    .prob-track {
+      height: 4px;
+      background: #1e293b;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .prob-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .chip {
+      background: var(--pill-bg);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 2px 7px;
+      font-family: Consolas, monospace;
+      font-size: 11px;
+      color: var(--text);
+    }
+    .chip.ast-chip {
+      border-color: rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+    }
+    .chip.sym-chip {
+      border-color: rgba(52, 211, 153, 0.35);
+      color: #a7f3d0;
     }
     .status-bar {
       display: flex;
@@ -180,9 +351,12 @@
       <h1>Mini-Copilot</h1>
       <span>COSC 329 Next-Token Completion</span>
     </div>
-    <div class="toggle-group" role="group" aria-label="Model toggle">
-      <button id="btn-winner" class="toggle-btn active" type="button">Winning Model</button>
-      <button id="btn-letter" class="toggle-btn" type="button">Best Letter Model</button>
+    <div class="header-controls">
+      <div class="toggle-group" role="group" aria-label="Model toggle">
+        <button id="btn-winner" class="toggle-btn active" type="button">Winning Model</button>
+        <button id="btn-letter" class="toggle-btn" type="button">Best Letter Model</button>
+      </div>
+      <button id="btn-inspector" class="inspector-toggle active" type="button">Inspector: ON</button>
     </div>
   </header>
 
@@ -196,9 +370,50 @@
       </div>
     </div>
 
-    <div class="editor-shell">
-      <pre id="mirror" class="editor-layer" aria-hidden="true"></pre>
-      <textarea id="code" class="editor-layer" spellcheck="false" placeholder="Start typing Python code..."></textarea>
+    <div id="workspace" class="workspace">
+      <div class="editor-shell">
+        <pre id="mirror" class="editor-layer" aria-hidden="true"></pre>
+        <textarea id="code" class="editor-layer" spellcheck="false" placeholder="Start typing Python code..."></textarea>
+      </div>
+
+      <aside class="inspector-panel" aria-label="Prediction Inspector">
+        <div class="inspector-header">
+          <h2>Prediction Inspector</h2>
+          <span style="font-size:11px;color:var(--muted);">Live LA Telemetry</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Backoff Order</div>
+            <div id="ins-order" class="kpi-val">—</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">JES Keystroke Est.</div>
+            <div id="ins-jes" class="kpi-val">—</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-title">Top-5 Ranked Candidates</div>
+          <div id="ins-cands" class="cand-list">
+            <div style="font-size:12px;color:var(--muted);">Type code to inspect candidates...</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-title">Live AST Ancestor Path</div>
+          <div id="ins-ast" class="chip-wrap">
+            <span class="chip ast-chip">—</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-title">In-File Local Symbols (AST v3)</div>
+          <div id="ins-syms" class="chip-wrap">
+            <span class="chip">—</span>
+          </div>
+        </div>
+      </aside>
     </div>
 
     <div class="status-bar">
@@ -212,12 +427,19 @@
   <script>
     const codeEl = document.getElementById("code");
     const mirrorEl = document.getElementById("mirror");
+    const workspaceEl = document.getElementById("workspace");
     const btnWinner = document.getElementById("btn-winner");
     const btnLetter = document.getElementById("btn-letter");
+    const btnInspector = document.getElementById("btn-inspector");
     const stModel = document.getElementById("st-model");
     const stToken = document.getElementById("st-token");
     const stLatency = document.getElementById("st-latency");
     const stMetrics = document.getElementById("st-metrics");
+    const insOrder = document.getElementById("ins-order");
+    const insJes = document.getElementById("ins-jes");
+    const insCands = document.getElementById("ins-cands");
+    const insAst = document.getElementById("ins-ast");
+    const insSyms = document.getElementById("ins-syms");
 
     const SAMPLES = {
       def: "def fetch_items(client, url):\n    response = client.get(url)\n    if response.status_code == 200:\n        return ",
@@ -226,12 +448,13 @@
     };
 
     let activeMode = "winner";
+    let inspectorVisible = true;
     let currentSuggestion = "";
     let debounceTimer = null;
     let reqCounter = 0;
 
     function escapeHtml(text) {
-      return text
+      return String(text)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;");
@@ -249,6 +472,45 @@
         escapeHtml(after);
       mirrorEl.scrollTop = codeEl.scrollTop;
       mirrorEl.scrollLeft = codeEl.scrollLeft;
+    }
+
+    function renderInspector(data) {
+      const order = data.backoff_order || 0;
+      insOrder.textContent = order ? `${order} / 10` : "—";
+
+      const jes = typeof data.jes_score === "number" ? data.jes_score : 0;
+      insJes.textContent = `${jes >= 0 ? "+" : ""}${jes.toFixed(2)} keys`;
+      insJes.className = "kpi-val " + (jes > 0.25 ? "positive" : "neutral");
+
+      const cands = data.top_candidates || [];
+      if (cands.length === 0) {
+        insCands.innerHTML = `<div style="font-size:12px;color:var(--muted);">No candidates</div>`;
+      } else {
+        insCands.innerHTML = cands.map((c) => {
+          const pct = Math.max(2, Math.min(100, Math.round(c.prob * 100)));
+          const badge = c.local_symbol ? `<span class="local-badge">LOCAL</span>` : "";
+          const label = c.token === "<NEWLINE>" ? "↵ <NEWLINE>" : c.token;
+          return `
+            <div class="cand-row">
+              <div class="cand-top">
+                <span class="cand-tok">${escapeHtml(label)}</span>
+                <span class="cand-meta">${badge}<span>${(c.prob * 100).toFixed(1)}%</span></span>
+              </div>
+              <div class="prob-track"><div class="prob-fill" style="width:${pct}%"></div></div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      const path = data.ast_path || [];
+      insAst.innerHTML = path.length
+        ? path.map((n) => `<span class="chip ast-chip">${escapeHtml(n)}</span>`).join("")
+        : `<span class="chip">—</span>`;
+
+      const syms = data.local_symbols || [];
+      insSyms.innerHTML = syms.length
+        ? syms.map((s) => `<span class="chip sym-chip">${escapeHtml(s)}</span>`).join("")
+        : `<span class="chip" style="color:var(--muted);">none detected</span>`;
     }
 
     async function fetchCompletion() {
@@ -273,6 +535,7 @@
         stModel.textContent = data.model_used;
         stToken.textContent = data.raw_token;
         stLatency.textContent = `${data.latency_ms} ms`;
+        renderInspector(data);
         renderMirror();
       } catch (err) {
         console.error(err);
@@ -318,6 +581,12 @@
 
     btnWinner.addEventListener("click", () => setMode("winner"));
     btnLetter.addEventListener("click", () => setMode("letter"));
+    btnInspector.addEventListener("click", () => {
+      inspectorVisible = !inspectorVisible;
+      workspaceEl.classList.toggle("inspector-hidden", !inspectorVisible);
+      btnInspector.classList.toggle("active", inspectorVisible);
+      btnInspector.textContent = inspectorVisible ? "Inspector: ON" : "Inspector: OFF";
+    });
 
     document.querySelectorAll(".sample-btn").forEach((btn) => {
       btn.addEventListener("click", () => {

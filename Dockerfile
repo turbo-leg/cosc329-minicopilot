@@ -7,7 +7,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY src/ ./src/
 COPY web/ ./web/
-COPY artifacts/best_word_model.pkl ./artifacts/best_word_model.pkl
+COPY artifacts/ast_model.pkl ./artifacts/ast_model.pkl
 COPY artifacts/best_letter_model.pkl ./artifacts/best_letter_model.pkl
 COPY artifacts/summary.json ./artifacts/summary.json
 
