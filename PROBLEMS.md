@@ -52,4 +52,15 @@
 - **Problem:** When testing the live deployed web editor on mid-line prefixes like `"import "`, `"for i in "`, `"x = "`, and `"self."`, both models kept predicting `assert`.
 - **Root cause:** Python's `tokenize.generate_tokens` synthesizes a trailing `NEWLINE` token at EOF even when the input string does not end with `\n`. This appended a phantom `<NEWLINE>` to every mid-line cursor prefix, causing the n-gram models to back off to `['<NEWLINE>']` (where `assert` is the #1 token in test-heavy repos).
 - **Resolution:** In `tokenize_with_spans(..., allow_partial=True)`, stripped the synthetic trailing `<NEWLINE>` whenever `source.rstrip(" \t")` does not actually end with `\n` or `\r`.
-- **Verification:** Re-testing all 7 live prefixes now yields natural completions (`for i in ` → `range`, `def foo(self):\n    return ` → `self`, `import ` → `BaseModel`, `x = ` → `<NUM>`, `def hello():\n    ` → `return`), and all 6 pytest tests pass.
+- **Verification:** Re-testing all 7 live prefixes now yields natural completions (`for i in ` → `range`, `def foo(self):\n    return ` → `self`, `import ` → `BaseModel`, `x = ` → `<NUM>`, `def hello():\n    ` → `return`), and regression-tested in `test_tokenizer_partial_prefix_strips_synthetic_newline`.
+
+### [2026-12-12] 9. Overtaking the `Word n=10` baseline via AST v3 in-file local symbol extraction (`ast_model.py`, `scripts/eval_ast_ablation.py`)
+- **Problem:** Even after `AST v2` raised path coverage to `95.3%`, it still trailed the matched `Word n=10` baseline (`62.51%` vs. `63.88%`) because: (1) global corpus n-grams already encode strong local syntax when matching high orders (`k >= 5`), (2) `ERROR`-node filtering on truncated prefixes still caused `8,466` false-positive rejections, and (3) per-category diagnostics revealed that open-vocabulary identifiers (`26.9%` of test tokens) were the primary error bottleneck (`38.2%` accuracy vs. `71.9%–86.1%` for structural syntax).
+- **Root cause:** Corpus-level n-grams have no visibility into variables, parameters, `self.<attr>` attributes, or imported aliases defined earlier in the *current* file, while full-file syntax rejection penalizes valid incomplete prefixes.
+- **Resolution:** Implemented `extract_local_symbols(tree)` using `tree-sitter-python` to collect locally defined identifiers in the truncated prefix, added adaptive `alpha` scaling (`alpha / max(1, order - 1)`), and ran a controlled 5-way ablation (`scripts/eval_ast_ablation.py`) on the exact same `50,170` strided test positions (`stride=14`):
+  - `Word n=10` baseline: `63.88%` Top-1 / `2.203` Mean Levenshtein
+  - `AST v1` (naive `ERROR`, depth `2..4`): `61.95%` / `2.382`
+  - `AST v2` (prefix probes, depth `1..4`): `62.51%` / `2.291`
+  - `AST v3b` (+local symbols, targeted closing-token `ERROR` filter): `63.68%` / `2.220` (`2,885` rejections)
+  - **`AST v3a` (+local symbols, no `ERROR` filter): `64.32%` / `2.183`** (`+0.43 pp` Top-1, `-0.020` Mean Levenshtein, `4,509` symbol boosts)
+- **Verification:** Saved `AST v3a` as `artifacts/ast_model.pkl`, logged full ablation in `artifacts/ablation_results.json`, rebuilt `artifacts/summary.json` (selecting `AST + Word n=10` as the empirical winner), and verified via `test_ast_local_symbol_extraction` and `test_ast_v3_symbol_boost_reranking` (14/14 pytest passing).
