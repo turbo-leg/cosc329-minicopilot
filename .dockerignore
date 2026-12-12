@@ -8,5 +8,5 @@ tests/
 scripts/
 __pycache__/
 .pytest_cache/
-artifacts/ast_model.pkl
+artifacts/best_word_model.pkl
 *.log
